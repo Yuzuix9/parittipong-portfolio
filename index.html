@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="พอร์ตผลงานตัดต่อวิดีโอ ถ่ายทำ และผลิตรายการสดของ ปริตฐิพงศ์ วัชรารังษี">
+  <meta name="theme-color" content="#181a1e">
+  <title>Parittipong Watchararangsri — Video Editor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#profile">ข้ามไปที่เนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#profile" aria-label="กลับไปที่โปรไฟล์">PARITTIPONG<span>.</span></a>
+      <nav aria-label="Portfolio">
+        <a href="#long-form">Long-form</a>
+        <a href="#short-form">Short-form</a>
+        <a href="#other-works">Other Works</a>
+        <a href="#photography">Photography</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="profile" class="wrap hero" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="eyebrow">Video Editor · Associate Co-Producer</p>
+        <h1 id="name">Parittipong<br>Watchararangsri<span>.</span></h1>
+        <p class="thai-name">ปริตฐิพงศ์ วัชรารังษี (ยีนส์)</p>
+        <p class="intro">ผมตัดต่อวิดีโอสัมภาษณ์ ไฮไลต์รายการ และคลิปสั้นสำหรับโซเชียลมีเดีย มีประสบการณ์กับคอนเทนต์การเงิน การลงทุน และธุรกิจ รวมถึงจัดไฟ ถ่ายทำ และดูแลรายการสดผ่าน OBS และ StreamYard</p>
+        <div class="actions">
+          <a class="button primary" href="#short-form">ดูผลงานตัดต่อ</a>
+          <a class="button" href="mailto:W.Paritt@gmail.com">ติดต่อทางอีเมล</a>
+        </div>
+      </div>
+      <figure class="portrait"><img src="assets/portrait.jpg" width="661" height="677" alt="ปริตฐิพงศ์ วัชรารังษี"></figure>
+    </section>
+    <div class="wrap profile-detail">
+      <section aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <ul class="experience">
+          <li><strong>Online Asset</strong><span>Associate Co-Producer · 2026–ปัจจุบัน<br>Video Editor · 2023–2025</span></li>
+          <li><strong>GOFX (Thailand)</strong><span>Video Editor · 2022–2023</span></li>
+          <li><strong>Zense Entertainment</strong><span>Video Editor · 2020–2022</span></li>
+          <li><strong>Yok Flower Cake</strong><span>Part-time Video Editor · 2019</span></li>
+        </ul>
+      </section>
+      <section aria-labelledby="skills-title">
+        <h2 id="skills-title">Tools &amp; Skills</h2>
+        <p>Premiere Pro · CapCut · After Effects (Text Animation, Lower Third, Template Editing) · Photoshop · Canva · OBS Studio · StreamYard · กล้อง DSLR / Mirrorless</p>
+        <h3>Education</h3>
+        <p>เทคโนโลยีและสื่อสารการศึกษา<br>มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี</p>
+      </section>
+    </div>
+    <section id="long-form" class="wrap work" aria-labelledby="long-title">
+      <div class="section-heading"><h2 id="long-title">Long-form</h2><p>ตัวอย่างงานตัดต่อรายการสัมภาษณ์ วิดีโอธุรกิจ และการลงทุน</p></div>
+      <div class="video-grid" id="long-gallery"></div>
+    </section>
+    <section id="short-form" class="wrap work" aria-labelledby="short-title">
+      <div class="section-heading"><h2 id="short-title">Short-form</h2><p>คลิปสั้นสำหรับ TikTok, Reels และ YouTube Shorts</p></div>
+      <div id="short-gallery"></div>
+    </section>
+    <section id="other-works" class="wrap work" aria-labelledby="other-title">
+      <div class="section-heading"><h2 id="other-title">Other Works</h2><p>รายการสด งานอีเวนต์ และงานผลิตวิดีโอสัมภาษณ์</p></div>
+      <div id="other-gallery"></div>
+    </section>
+    <section id="photography" class="wrap work" aria-labelledby="photo-title">
+      <div class="section-heading"><h2 id="photo-title">Photography</h2><p>ภาพถ่ายที่คัดจากการฝึกจัดแสง เลือกมุมกล้อง และจัดองค์ประกอบภาพ</p></div>
+      <img class="photo-banner" src="assets/photography-banner.jpg" width="1700" height="500" alt="" loading="lazy">
+      <div class="photo-grid" id="photo-gallery"></div>
+    </section>
+    <noscript><p class="wrap">เปิด JavaScript เพื่อดูแกลเลอรี หรือ <a href="https://mikikini.wixsite.com/parittipong-editor">ดูผลงานในพอร์ตเดิม</a></p></noscript>
+  </main>
+  <footer class="wrap site-footer"><span>Parittipong Watchararangsri</span><a href="mailto:W.Paritt@gmail.com">W.Paritt@gmail.com</a></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-header"><h2 id="viewer-title"></h2><button id="close-viewer" type="button" aria-label="ปิด">×</button></div>
+    <div id="viewer-content"></div>
+    <a id="original-link" target="_blank" rel="noopener">เปิดต้นฉบับ</a>
+  </dialog>
+</body>
+</html>
