@@ -22,6 +22,15 @@ const videoFile = (id, title) => ({
   url: `https://video.wixstatic.com/video/f847fa_${id}/1080p/mp4/file.mp4`,
   file: true,
 });
+const hostedTiktok = (account, id, title) => ({
+  title,
+  url: `https://www.tiktok.com/@${account}/video/${id}`,
+  file: `assets/tiktok-${id}.mp4`,
+  thumb: `assets/tiktok-${id}.jpg`,
+  vertical: true,
+});
+const tiktokSample = (id, number) =>
+  hostedTiktok('efinancethai.com', id, `วัยรุ่น 2024 เค้าลงทุนอะไรกัน · คลิป ${number}`);
 
 const interviews = [
   youtube('MmGQHRea1yo', 'The Vision · GABLE กับการเปลี่ยนองค์กรสู่ AI-Powered'),
@@ -34,6 +43,22 @@ const interviews = [
   youtube('fR-hKjH_nvU', 'Executive Talk Special · GUNKUL กับธุรกิจพลังงาน'),
 ];
 const shortGroups = [
+  {
+    title: 'TikTok · efinanceThai',
+    role: 'Content Ideation · Shooting · Video Editing',
+    videos: [
+      tiktokSample('7442193409877560583', 1),
+      tiktokSample('7446404801581141266', 2),
+      tiktokSample('7449961072221506832', 3),
+    ],
+  },
+  {
+    title: 'AI-Assisted Video · Tech มี ที่มา',
+    role: 'Scriptwriting · Voice-over · AI-Assisted Video Editing',
+    videos: [
+      hostedTiktok('techmeeteema', '7713325913819139335', 'ถ้า SpaceX ย้าย Data Center ขึ้นอวกาศ'),
+    ],
+  },
   {
     title: 'Livestream Cut', role: 'Video Editing',
     videos: [youtube('_qHb6zKqf6E', 'ตัวอย่างคลิปสั้นสัมภาษณ์ 2'), youtube('c2IZvW7ohW8', 'ตัวอย่างคลิปสั้นสัมภาษณ์ 1')],
@@ -65,9 +90,6 @@ const otherGroups = [
   {
     title: 'Event Highlight Video', role: 'Shooting · Video Editing',
     videos: [
-      tiktok('7442193409877560583', 'Event Highlight · TikTok'),
-      tiktok('7446404801581141266', 'วัยรุ่น 2024 เค้าลงทุนอะไรกัน'),
-      tiktok('7449961072221506832', 'Event Highlight · TikTok'),
       youtube('xmZyhPVWKwM', 'GOTA ชวนมาเรียน'),
       youtube('I4dC4_xxxvo', 'GOTA Trade Camp 2 · Highlight'),
     ],
@@ -105,7 +127,8 @@ function show(entry, event) {
     media.alt = entry.title;
   } else if (entry.file) {
     media = document.createElement('video');
-    media.src = entry.url;
+    media.src = typeof entry.file === 'string' ? entry.file : entry.url;
+    if (entry.thumb) media.poster = entry.thumb;
     media.controls = true;
     media.playsInline = true;
   } else {
