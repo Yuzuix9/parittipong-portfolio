@@ -25,22 +25,22 @@ const videoFile = (id, title) => ({
 
 const interviews = [
   youtube('MmGQHRea1yo', 'The Vision · GABLE กับการเปลี่ยนองค์กรสู่ AI-Powered'),
-  youtube('8taYzC_aom4', 'สัมภาษณ์ · ผลงานตัดต่อ'),
+  youtube('8taYzC_aom4', 'ลอกการบ้านพี่นุช · สร้างอิสรภาพทางการเงินใน 6 ปี'),
   youtube('X8YyxU4B_Q8', 'ลงทุนให้หลังเกษียณมีเงินใช้ · CK Cheong'),
-  youtube('_mIMzcjDU9E', 'สัมภาษณ์ · ผลงานตัดต่อ'),
-  youtube('wbmybQcgSKI', 'สัมภาษณ์ · ผลงานตัดต่อ'),
-  youtube('y8WLoAqWOuM', 'สัมภาษณ์ · ผลงานตัดต่อ'),
-  youtube('LqLt_v1mDsU', 'สัมภาษณ์ · ผลงานตัดต่อ'),
-  youtube('fR-hKjH_nvU', 'สัมภาษณ์ · ผลงานตัดต่อ'),
+  youtube('_mIMzcjDU9E', 'The Vision · เจาะอนาคต JPARK'),
+  youtube('wbmybQcgSKI', 'บิตคอยน์เกิดมาทำไม · อ.ตั๊ม พิริยะ'),
+  youtube('y8WLoAqWOuM', 'คนส่วนใหญ่เจ๊งหุ้น เพราะเข้าใจผิด · กวี ชูกิจเกษม'),
+  youtube('LqLt_v1mDsU', 'ลอกการบ้านพี่กวี · อิสรภาพทางการเงินแบบมนุษย์เงินเดือน'),
+  youtube('fR-hKjH_nvU', 'Executive Talk Special · GUNKUL กับธุรกิจพลังงาน'),
 ];
 const shortGroups = [
   {
     title: 'Livestream Cut', role: 'Video Editing',
-    videos: [youtube('_qHb6zKqf6E', 'ไฮไลต์รายการสด'), youtube('c2IZvW7ohW8', 'ไฮไลต์รายการสด')],
+    videos: [youtube('_qHb6zKqf6E', 'ตัวอย่างคลิปสั้นสัมภาษณ์ 2'), youtube('c2IZvW7ohW8', 'ตัวอย่างคลิปสั้นสัมภาษณ์ 1')],
   },
   {
     title: 'Long-form Highlight', role: 'Shooting · Video Editing',
-    videos: [youtube('eyJqP8945TE', 'คลิปสั้นจากรายการ'), youtube('VYEJEjae3Zk', 'คลิปสั้นจากรายการ')],
+    videos: [youtube('eyJqP8945TE', 'ตัวอย่างคลิปสั้นข่าว 2'), youtube('VYEJEjae3Zk', 'ตัวอย่างคลิปสั้นข่าว 1')],
   },
   {
     title: 'Financial Content', role: 'Video Editing',
@@ -49,7 +49,7 @@ const shortGroups = [
       facebook('1190650873230388', 'คลิปการเงิน · Facebook Reels'),
       facebook('668607149669018', 'คลิปการเงิน · Facebook Reels'),
       tiktok('7467382231447670034', 'คลิปการเงิน · TikTok'),
-      youtube('h0pE83PBAx4', 'คลิปการเงิน · YouTube'),
+      youtube('h0pE83PBAx4', 'ตัวอย่างคลิปสั้นข่าว 3'),
     ],
   },
 ];
@@ -68,8 +68,8 @@ const otherGroups = [
       tiktok('7442193409877560583', 'Event Highlight · TikTok'),
       tiktok('7446404801581141266', 'วัยรุ่น 2024 เค้าลงทุนอะไรกัน'),
       tiktok('7449961072221506832', 'Event Highlight · TikTok'),
-      youtube('xmZyhPVWKwM', 'Event Highlight · YouTube'),
-      youtube('I4dC4_xxxvo', 'Event Highlight · YouTube'),
+      youtube('xmZyhPVWKwM', 'GOTA ชวนมาเรียน'),
+      youtube('I4dC4_xxxvo', 'GOTA Trade Camp 2 · Highlight'),
     ],
   },
   {
@@ -83,7 +83,7 @@ const otherGroups = [
   },
   {
     title: 'Interview Production (Short)', role: 'Shooting · Video Editing',
-    videos: [youtube('G0ACCxT9nyY', 'สัมภาษณ์แบบสั้น'), youtube('6T1kRluKKuU', 'สัมภาษณ์แบบสั้น')],
+    videos: [youtube('G0ACCxT9nyY', 'ใช้ EA หรือเทรดมือมากกว่ากัน'), youtube('6T1kRluKKuU', 'เคยเสียมากที่สุดเท่าไหร่')],
   },
 ];
 
@@ -122,7 +122,7 @@ function show(entry, event) {
 document.querySelector('#close-viewer').addEventListener('click', () => viewer.close());
 viewer.addEventListener('close', () => content.replaceChildren());
 
-function card(entry, role) {
+function card(entry, showRole = true) {
   const article = document.createElement('article');
   article.className = 'video-card';
 
@@ -149,14 +149,18 @@ function card(entry, role) {
   copy.className = 'card-copy';
   const title = document.createElement('strong');
   title.textContent = entry.title;
-  const credit = document.createElement('small');
-  credit.textContent = role || entry.role;
-  copy.append(title, credit);
+  copy.append(title);
+  if (showRole && entry.role) {
+    const credit = document.createElement('small');
+    credit.textContent = entry.role;
+    copy.append(credit);
+  }
   article.append(link, copy);
   return article;
 }
 
-function renderGroups(groups, target) {
+function renderGroups(groups, target, portrait = false) {
+  if (!target) return;
   for (const group of groups) {
     const section = document.createElement('section');
     section.className = 'gallery-group';
@@ -166,19 +170,19 @@ function renderGroups(groups, target) {
     role.className = 'group-role';
     role.textContent = group.role;
     const grid = document.createElement('div');
-    grid.className = 'video-grid';
-    grid.append(...group.videos.map(video => card(video, group.role)));
+    grid.className = portrait ? 'video-grid portrait-videos' : 'video-grid';
+    grid.append(...group.videos.map(video => card(portrait ? { ...video, vertical: true } : video, false)));
     section.append(title, role, grid);
     target.append(section);
   }
 }
 
-document.querySelector('#long-gallery').append(...interviews.map(video => card(video)));
-renderGroups(shortGroups, document.querySelector('#short-gallery'));
+document.querySelector('#long-gallery')?.append(...interviews.map(video => card(video)));
+renderGroups(shortGroups, document.querySelector('#short-gallery'), true);
 renderGroups(otherGroups, document.querySelector('#other-gallery'));
 
 const photos = document.querySelector('#photo-gallery');
-for (let number = 1; number <= 20; number += 1) {
+for (let number = 1; photos && number <= 20; number += 1) {
   const photo = { title: `ภาพถ่ายในพอร์ต ภาพที่ ${number}`, url: `assets/photo-${number}.jpg`, photo: true };
   const link = document.createElement('a');
   link.href = photo.url;
