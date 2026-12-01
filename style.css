@@ -2,12 +2,12 @@
 
 :root {
   color-scheme: light;
-  --bg: #efefed;
-  --paper: #fff;
-  --ink: #222323;
-  --muted: #535552;
-  --line: #d4d5d1;
-  --accent: #1d426c;
+  --bg: #DCE8F1;
+  --paper: #FAFCFE;
+  --ink: #25394D;
+  --muted: #4B6176;
+  --line: #BDCFDE;
+  --accent: #365D7E;
   font-family: Kanit, "Segoe UI", Tahoma, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -25,11 +25,11 @@ h3 { font-size: 1.22rem; font-weight: 500; line-height: 1.35; }
 .skip:focus { transform: none; }
 .site-header { background: var(--bg); }
 .site-header .wrap { padding-top: clamp(1.5rem, 4.5vw, 3.4rem); }
-.wordmark { display: inline-block; text-decoration: none; font-size: clamp(1.75rem, 4.5vw, 2.45rem); font-weight: 700; line-height: 1.15; color: #161719; }
+.wordmark { display: inline-block; text-decoration: none; font-size: clamp(1.75rem, 4.5vw, 2.45rem); font-weight: 700; line-height: 1.15; color: var(--ink); }
 nav { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; }
-.site-header nav { margin-top: 1.15rem; padding: .55rem 0 .85rem; border-bottom: 1px solid #777a75; }
+.site-header nav { margin-top: 1.15rem; padding: .55rem 0 .85rem; border-bottom: 1px solid var(--line); }
 .site-header nav a { text-transform: uppercase; color: var(--muted); text-decoration: none; font-size: .93rem; }
-.site-header nav a:hover, .site-header nav a[aria-current] { color: #171717; text-decoration: underline; text-decoration-thickness: 2px; }
+.site-header nav a:hover, .site-header nav a[aria-current] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; }
 .page { background: var(--paper); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(185px, .42fr); align-items: start; gap: clamp(1.8rem, 5vw, 4.5rem); padding: clamp(1.4rem, 6vw, 4.5rem) clamp(1rem, 5vw, 3.5rem) clamp(1.6rem, 5vw, 3.5rem); }
 .hero h1 span { white-space: nowrap; }
@@ -53,12 +53,12 @@ nav { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; }
 .job-role { margin-top: .42rem; font-weight: 500; }
 .job-role span { display: inline-block; padding-left: .5rem; font-size: .87rem; font-weight: 400; }
 .work-history ul + .job-role { margin-top: .8rem; }
-.button, .page-links a { display: inline-block; border: 1px solid #a7aba5; padding: .35rem .8rem; text-decoration: none; }
-.button:hover, .page-links a:hover { color: var(--accent); border-color: var(--accent); }
-.section-heading { display: grid; align-items: center; padding: clamp(1.5rem, 6vw, 4rem) clamp(1rem, 5vw, 3.35rem); background: #e5e7e5; min-height: 10rem; }
+.button, .page-links a { display: inline-block; border: 1px solid var(--accent); background: var(--accent); color: var(--paper); padding: .35rem .8rem; text-decoration: none; }
+.button:hover, .page-links a:hover { background: var(--paper); color: var(--accent); }
+.section-heading { display: grid; align-items: center; padding: clamp(1.5rem, 6vw, 4rem) clamp(1rem, 5vw, 3.35rem); background: var(--bg); min-height: 10rem; }
 .section-heading h1 { text-transform: uppercase; }
 .section-heading p, .group-role { color: var(--muted); margin-top: .5rem; }
-.section-heading.with-image { min-height: clamp(10rem, 29vw, 18rem); background: #aebbbd url("assets/photography-banner.jpg") center / cover no-repeat; }
+.section-heading.with-image { min-height: clamp(10rem, 29vw, 18rem); background: var(--bg) url("assets/photography-banner.jpg") center / cover no-repeat; }
 .with-image > div { max-width: 54%; }
 .with-image p { color: #303839; }
 .gallery-body { padding: clamp(.8rem, 3vw, 2rem); }
@@ -66,7 +66,7 @@ nav { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; }
 .group-role { margin-bottom: .7rem; }
 .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .video-grid.portrait-videos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.video-card { background: #f5f5f4; min-width: 0; }
+.video-card { background: #EEF4F8; min-width: 0; }
 .preview { width: 100%; aspect-ratio: 16 / 9; position: relative; display: grid; place-items: center; background: #34383c; text-decoration: none; }
 .portrait-videos .preview { aspect-ratio: 9 / 14; }
 .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
