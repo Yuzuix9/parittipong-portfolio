@@ -37,7 +37,7 @@ nav { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; }
 .hero p + p { margin-top: 1.15rem; }
 .hero .age { margin-top: .65rem; }
 .hero .age + p { margin-top: 1.4rem; }
-.profile-card img { width: min(100%, 225px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin-inline: auto; }
+.profile-card img { width: min(100%, 225px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: center top; margin-inline: auto; }
 .profile-card address { font-style: normal; display: grid; gap: .5rem; justify-items: center; margin-top: 1.25rem; overflow-wrap: anywhere; }
 .profile-card a { color: var(--accent); }
 .resume { --resume-gap: clamp(1.2rem, 4vw, 3.25rem); display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: var(--resume-gap); padding: 0 clamp(1rem, 5vw, 3.5rem) clamp(2rem, 5vw, 4rem); }
