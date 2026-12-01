@@ -40,7 +40,9 @@ nav { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; }
 .profile-card img { width: min(100%, 225px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin-inline: auto; }
 .profile-card address { font-style: normal; display: grid; gap: .5rem; justify-items: center; margin-top: 1.25rem; overflow-wrap: anywhere; }
 .profile-card a { color: var(--accent); }
-.resume { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3.25rem); padding: 0 clamp(1rem, 5vw, 3.5rem) clamp(2rem, 5vw, 4rem); }
+.resume { --resume-gap: clamp(1.2rem, 4vw, 3.25rem); display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: var(--resume-gap); padding: 0 clamp(1rem, 5vw, 3.5rem) clamp(2rem, 5vw, 4rem); }
+.resume > aside { position: relative; }
+.resume > aside::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(100% + var(--resume-gap) / 2); border-inline-start: 1px solid var(--line); pointer-events: none; }
 .resume h2 { border-top: 1px solid var(--line); padding-top: 1.05rem; margin-bottom: .7rem; }
 .resume ul { padding-left: 1.15rem; margin-block: .35rem 0; }
 .resume li + li { margin-top: .28rem; }
@@ -99,6 +101,7 @@ dialog::backdrop { background: #000b; }
   .profile-card img { width: min(32%, 115px); margin: 0; }
   .profile-card address { justify-items: start; margin: 0; }
   .resume { grid-template-columns: 1fr; }
+  .resume > aside::after { content: none; }
   .video-grid { gap: .65rem; }
   .video-grid.portrait-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
