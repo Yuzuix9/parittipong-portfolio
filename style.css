@@ -41,8 +41,6 @@ nav { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; }
 .profile-card address { font-style: normal; display: grid; gap: .5rem; justify-items: center; margin-top: 1.25rem; overflow-wrap: anywhere; }
 .profile-card a { color: var(--accent); }
 .resume { --resume-gap: clamp(1.2rem, 4vw, 3.25rem); display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: var(--resume-gap); padding: 0 clamp(1rem, 5vw, 3.5rem) clamp(2rem, 5vw, 4rem); }
-.resume > aside { position: relative; }
-.resume > aside::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(100% + var(--resume-gap) / 2); border-inline-start: 1px solid var(--line); pointer-events: none; }
 .resume h2 { border-top: 1px solid var(--line); padding-top: 1.05rem; margin-bottom: .7rem; }
 .resume ul { padding-left: 1.15rem; margin-block: .35rem 0; }
 .resume li + li { margin-top: .28rem; }
@@ -55,7 +53,7 @@ nav { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; }
 .job-role { margin-top: .42rem; font-weight: 500; }
 .job-role span { display: inline-block; padding-left: .5rem; font-size: .87rem; font-weight: 400; }
 .work-history ul + .job-role { margin-top: .8rem; }
-.work-history > .button { margin-top: 1rem; }
+.resume-cta { grid-column: 1 / -1; justify-self: center; margin-top: calc(100px + 1rem - var(--resume-gap)); }
 .button, .page-links a { display: inline-block; border: 1px solid var(--accent); background: var(--accent); color: var(--paper); padding: .35rem .8rem; text-decoration: none; }
 .button:hover, .page-links a:hover { background: var(--paper); color: var(--accent); }
 .section-heading { display: grid; align-items: center; padding: clamp(1.5rem, 6vw, 4rem) clamp(1rem, 5vw, 3.35rem); background: var(--bg); min-height: 10rem; }
@@ -102,7 +100,6 @@ dialog::backdrop { background: #000b; }
   .profile-card img { width: min(32%, 115px); margin: 0; }
   .profile-card address { justify-items: start; margin: 0; }
   .resume { grid-template-columns: 1fr; }
-  .resume > aside::after { content: none; }
   .video-grid { gap: .65rem; }
   .video-grid.portrait-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
