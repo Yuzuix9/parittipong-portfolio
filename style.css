@@ -60,7 +60,7 @@ nav { display: flex; flex-wrap: wrap; gap: .3rem 1.7rem; }
 .section-heading { display: grid; align-items: center; padding: clamp(1.5rem, 6vw, 4rem) clamp(1rem, 5vw, 3.35rem); background: var(--bg); min-height: 10rem; }
 .section-heading h1 { text-transform: uppercase; }
 .section-heading p, .group-role { color: var(--muted); margin-top: .5rem; }
-.section-heading.with-image { min-height: clamp(10rem, 29vw, 18rem); background: var(--bg) url("assets/photography-banner.jpg") center / cover no-repeat; }
+.section-heading.with-image { align-items: start; min-height: clamp(10rem, 29vw, 18rem); background: var(--bg) url("assets/photography-banner.jpg") center / cover no-repeat; }
 .with-image > div { max-width: 54%; }
 .with-image p { color: #303839; }
 .gallery-body { padding: clamp(.8rem, 3vw, 2rem); }
@@ -116,4 +116,3 @@ dialog::backdrop { background: #000b; }
   .card-copy strong { font-size: .95rem; }
   .with-image > div { max-width: 58%; }
 }
-
