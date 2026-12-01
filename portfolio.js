@@ -4,8 +4,9 @@ const youtube = (id, title, role = 'Video Editing') => ({
   embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
   thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
 });
-const videoFile = (id, title) => ({
+const videoFile = (id, title, thumb) => ({
   title,
+  thumb,
   url: `https://video.wixstatic.com/video/f847fa_${id}/1080p/mp4/file.mp4`,
   file: true,
 });
@@ -95,10 +96,10 @@ const otherGroups = [
   {
     title: 'Other Projects', role: 'Shooting · Video Editing',
     videos: [
-      videoFile('129505b547064585ab0f745f4fc52bf3', 'โปรเจกต์วิดีโอ 1'),
-      videoFile('34981d5f3b014005b5e7056614c21d08', 'โปรเจกต์วิดีโอ 2'),
-      videoFile('4736ac73826048b2a59a2477c5b4da5e', 'โปรเจกต์วิดีโอ 3'),
-      videoFile('971f3b78fe1341c5b218326faf47c6f6', 'โปรเจกต์วิดีโอ 4'),
+      videoFile('129505b547064585ab0f745f4fc52bf3', 'โปรเจกต์วิดีโอ 1', 'assets/other-project-1.jpg'),
+      videoFile('34981d5f3b014005b5e7056614c21d08', 'โปรเจกต์วิดีโอ 2', 'assets/other-project-2.jpg'),
+      videoFile('4736ac73826048b2a59a2477c5b4da5e', 'โปรเจกต์วิดีโอ 3', 'assets/other-project-3.jpg'),
+      videoFile('971f3b78fe1341c5b218326faf47c6f6', 'โปรเจกต์วิดีโอ 4', 'assets/other-project-4.jpg'),
     ],
   },
   {
@@ -215,4 +216,3 @@ for (let number = 1; photos && number <= 20; number += 1) {
   link.append(img);
   photos.append(link);
 }
-
