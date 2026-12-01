@@ -4,33 +4,22 @@ const youtube = (id, title, role = 'Video Editing') => ({
   embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
   thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
 });
-const tiktok = (id, title) => ({
-  title,
-  url: `https://www.tiktok.com/player/v1/${id}`,
-  embed: `https://www.tiktok.com/player/v1/${id}`,
-  vertical: true,
-});
-const facebook = (id, title) => {
-  const url = `https://www.facebook.com/reel/${id}/`;
-  return {
-    title, url, vertical: true,
-    embed: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`,
-  };
-};
 const videoFile = (id, title) => ({
   title,
   url: `https://video.wixstatic.com/video/f847fa_${id}/1080p/mp4/file.mp4`,
   file: true,
 });
-const hostedTiktok = (account, id, title) => ({
-  title,
-  url: `https://www.tiktok.com/@${account}/video/${id}`,
-  file: `assets/tiktok-${id}.mp4`,
-  thumb: `assets/tiktok-${id}.jpg`,
-  vertical: true,
-});
+const hostedShort = (platform, id, title, url) => {
+  const asset = `assets/${platform}-${id}`;
+  return { title, url, file: `${asset}.mp4`, thumb: `${asset}.jpg`, vertical: true };
+};
+const hostedTiktok = (account, id, title) =>
+  hostedShort('tiktok', id, title, `https://www.tiktok.com/@${account}/video/${id}`);
+const efinanceTiktok = (id, title) => hostedTiktok('efinancethai.com', id, title);
+const hostedFacebook = (id, title) =>
+  hostedShort('facebook', id, title, `https://www.facebook.com/reel/${id}/`);
 const tiktokSample = (id, number) =>
-  hostedTiktok('efinancethai.com', id, `วัยรุ่น 2024 เค้าลงทุนอะไรกัน · คลิป ${number}`);
+  efinanceTiktok(id, `วัยรุ่น 2024 เค้าลงทุนอะไรกัน · คลิป ${number}`);
 
 const interviews = [
   youtube('MmGQHRea1yo', 'The Vision · GABLE กับการเปลี่ยนองค์กรสู่ AI-Powered'),
@@ -53,28 +42,37 @@ const shortGroups = [
     ],
   },
   {
-    title: 'AI-Assisted Video · Tech มี ที่มา',
+    title: 'AI-Assisted Video · เทคมีที่มา',
     role: 'Scriptwriting · Voice-over · AI-Assisted Video Editing',
     videos: [
       hostedTiktok('techmeeteema', '7713325913819139335', 'ถ้า SpaceX ย้าย Data Center ขึ้นอวกาศ'),
     ],
   },
   {
-    title: 'Livestream Cut', role: 'Video Editing',
-    videos: [youtube('_qHb6zKqf6E', 'ตัวอย่างคลิปสั้นสัมภาษณ์ 2'), youtube('c2IZvW7ohW8', 'ตัวอย่างคลิปสั้นสัมภาษณ์ 1')],
-  },
-  {
-    title: 'Long-form Highlight', role: 'Shooting · Video Editing',
-    videos: [youtube('eyJqP8945TE', 'ตัวอย่างคลิปสั้นข่าว 2'), youtube('VYEJEjae3Zk', 'ตัวอย่างคลิปสั้นข่าว 1')],
-  },
-  {
-    title: 'Financial Content', role: 'Video Editing',
+    title: 'ตัวอย่างคลิปตัดจาก Long-form Video',
+    role: 'Video Editing',
     videos: [
-      facebook('3121994328100116', 'คลิปการเงิน · Facebook Reels'),
-      facebook('1190650873230388', 'คลิปการเงิน · Facebook Reels'),
-      facebook('668607149669018', 'คลิปการเงิน · Facebook Reels'),
-      tiktok('7467382231447670034', 'คลิปการเงิน · TikTok'),
-      youtube('h0pE83PBAx4', 'ตัวอย่างคลิปสั้นข่าว 3'),
+      efinanceTiktok('7437141815515548946', 'อะไรที่ทำให้กล้า ขณะที่คนอื่นกลัว'),
+      efinanceTiktok('7369416781494078721', 'CK Cheong ลงทุนอะไรบ้าง นอกจาก Fastwork'),
+      efinanceTiktok('7421754526912285973', 'Analyst meeting เอาเปรียบรายย่อย'),
+    ],
+  },
+  {
+    title: 'ตัวอย่างคลิปตัดจากไลฟ์สตรีม',
+    role: 'Video Editing',
+    videos: [
+      efinanceTiktok('7632311100800961813', 'หุ้นแบงก์ตึงแล้ว ยังมีตัวไหนน่าเก็บ?'),
+      hostedFacebook('3121994328100116', 'ทำไม Intel ถึงกลายเป็นเสาหลักแห่งการผลิตชิปอเมริกา'),
+      hostedFacebook('1190650873230388', 'ทองคำทะลุ 5,000 เหรียญ! บาทละแสน…ลุ้นได้ไหม'),
+    ],
+  },
+  {
+    title: 'ตัวอย่างคลิปสั้นสำหรับ TikTok',
+    role: 'ตัดต่อจากฟุตเทจที่ได้รับ',
+    videos: [
+      efinanceTiktok('7301177409485671686', 'เปิดตัวเบียร์คาราบาว-ตะวันแดง CBG ได้ยังไง?'),
+      efinanceTiktok('7293761816688200965', 'บัตรเครดิตอันดับ 1 ในตลาดหุ้นไทย'),
+      efinanceTiktok('7300439611283737861', 'เงินเฟ้อติดลบ แต่ทำไมของยังแพง'),
     ],
   },
 ];
