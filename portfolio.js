@@ -12,7 +12,8 @@ const videoFile = (id, title, thumb) => ({
 });
 const hostedShort = (platform, id, title, url) => {
   const asset = `assets/${platform}-${id}`;
-  return { title, url, file: `${asset}.mp4`, thumb: `${asset}.jpg`, vertical: true };
+  const file = `${asset}.mp4`;
+  return { title, url: url ?? file, file, thumb: `${asset}.jpg`, vertical: true };
 };
 const hostedTiktok = (account, id, title) =>
   hostedShort('tiktok', id, title, `https://www.tiktok.com/@${account}/video/${id}`);
@@ -47,6 +48,8 @@ const shortGroups = [
     role: 'Scriptwriting · Voice-over · AI-Assisted Video Editing',
     videos: [
       hostedTiktok('techmeeteema', '7713325913819139335', 'ถ้า SpaceX ย้าย Data Center ขึ้นอวกาศ'),
+      hostedShort('techmeeteema', 'ep03-nasdaq', 'EP03 · Nasdaq'),
+      hostedShort('techmeeteema', 'ep04-kyber-galaxy', 'EP04 · Kyber Galaxy'),
     ],
   },
   {
