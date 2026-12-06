@@ -48,8 +48,8 @@ const shortGroups = [
     role: 'Scriptwriting · Voice-over · AI-Assisted Video Editing',
     videos: [
       hostedTiktok('techmeeteema', '7713325913819139335', 'ถ้า SpaceX ย้าย Data Center ขึ้นอวกาศ'),
-      hostedShort('techmeeteema', 'ep03-nasdaq', 'EP03 · Nasdaq'),
-      hostedShort('techmeeteema', 'ep04-kyber-galaxy', 'EP04 · Kyber Galaxy'),
+      hostedShort('techmeeteema', 'ep03-nasdaq', 'Nasdaq เปิดเทรดหุ้นวันละ 23 ชั่วโมง คนไทยเทรดได้กี่โมง?'),
+      hostedShort('techmeeteema', 'ep04-kyber-galaxy', 'NVIDIA จับมือ SpaceX เปิดตัว Kyber Galaxy ระบบ AI สำหรับ Data Center ในอวกาศ'),
     ],
   },
   {
