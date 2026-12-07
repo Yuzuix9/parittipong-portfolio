@@ -10,10 +10,10 @@ const videoFile = (id, title, thumb) => ({
   url: `https://video.wixstatic.com/video/f847fa_${id}/1080p/mp4/file.mp4`,
   file: true,
 });
-const hostedShort = (platform, id, title, url) => {
+const hostedShort = (platform, id, title, url, version = '') => {
   const asset = `assets/${platform}-${id}`;
-  const file = `${asset}.mp4`;
-  return { title, url: url ?? file, file, thumb: `${asset}.jpg`, vertical: true };
+  const file = `${asset}.mp4${version}`;
+  return { title, url: url ?? file, file, thumb: `${asset}.jpg${version}`, vertical: true };
 };
 const hostedTiktok = (account, id, title) =>
   hostedShort('tiktok', id, title, `https://www.tiktok.com/@${account}/video/${id}`);
@@ -48,8 +48,8 @@ const shortGroups = [
     role: 'Scriptwriting · Voice-over · AI-Assisted Video Editing',
     videos: [
       hostedTiktok('techmeeteema', '7713325913819139335', 'ถ้า SpaceX ย้าย Data Center ขึ้นอวกาศ'),
-      hostedShort('techmeeteema', 'ep03-nasdaq', 'Nasdaq เปิดเทรดหุ้นวันละ 23 ชั่วโมง คนไทยเทรดได้กี่โมง?'),
-      hostedShort('techmeeteema', 'ep04-kyber-galaxy', 'NVIDIA จับมือ SpaceX เปิดตัว Kyber Galaxy ระบบ AI สำหรับ Data Center ในอวกาศ'),
+      hostedShort('techmeeteema', 'ep03-nasdaq', 'Nasdaq เปิดเทรดหุ้นวันละ 23 ชั่วโมง คนไทยเทรดได้กี่โมง?', undefined, '?v=12'),
+      hostedShort('techmeeteema', 'ep04-kyber-galaxy', 'NVIDIA จับมือ SpaceX เปิดตัว Kyber Galaxy ระบบ AI สำหรับ Data Center ในอวกาศ', undefined, '?v=12'),
     ],
   },
   {
