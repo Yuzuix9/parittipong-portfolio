@@ -1,4 +1,4 @@
-const youtube = (id, title, role = 'Video Editing') => ({
+const youtube = (id, title, role = 'ตัดต่อ') => ({
   title, role,
   url: `https://www.youtube.com/watch?v=${id}`,
   embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
@@ -36,7 +36,7 @@ const interviews = [
 const shortGroups = [
   {
     title: 'TikTok · efinanceThai',
-    role: 'Content Ideation · Shooting · Video Editing',
+    role: 'คิดประเด็น · ถ่ายทำ · ตัดต่อ',
     videos: [
       tiktokSample('7442193409877560583', 1),
       tiktokSample('7446404801581141266', 2),
@@ -44,8 +44,20 @@ const shortGroups = [
     ],
   },
   {
+    title: 'ESG: Care to Heal · efinanceThai',
+    role: 'ถ่ายทำและจัดแสงช็อตพิธีกร',
+    videos: [
+      {
+        title: 'TOMS ขาย 1 แจก 1 ทำไมไม่เจ๊ง?',
+        url: 'https://www.tiktok.com/@efinancethai.com/video/7715413084634025234',
+        embed: 'https://www.tiktok.com/player/v1/7715413084634025234',
+        thumb: 'assets/tiktok-7715413084634025234.jpg',
+      },
+    ],
+  },
+  {
     title: 'AI-Assisted Video · เทคมีที่มา',
-    role: 'Scriptwriting · Voice-over · AI-Assisted Video Editing',
+    role: 'เรียงประเด็น · เขียนพรอมต์ · พากย์เสียง · ใช้ AI ตัดต่อ',
     videos: [
       hostedTiktok('techmeeteema', '7713325913819139335', 'ถ้า SpaceX ย้าย Data Center ขึ้นอวกาศ'),
       hostedShort('techmeeteema', 'ep03-nasdaq', 'Nasdaq เปิดเทรดหุ้นวันละ 23 ชั่วโมง คนไทยเทรดได้กี่โมง?', undefined, '?v=12'),
@@ -54,7 +66,7 @@ const shortGroups = [
   },
   {
     title: 'ตัวอย่างคลิปตัดจาก Long-form Video',
-    role: 'Video Editing',
+    role: 'ตัดต่อ',
     videos: [
       efinanceTiktok('7437141815515548946', 'อะไรที่ทำให้กล้า ขณะที่คนอื่นกลัว'),
       efinanceTiktok('7369416781494078721', 'CK Cheong ลงทุนอะไรบ้าง นอกจาก Fastwork'),
@@ -63,7 +75,7 @@ const shortGroups = [
   },
   {
     title: 'ตัวอย่างคลิปตัดจากไลฟ์สตรีม',
-    role: 'Video Editing',
+    role: 'ตัดต่อ',
     videos: [
       hostedFacebook('3121994328100116', 'ทำไม Intel ถึงกลายเป็นเสาหลักแห่งการผลิตชิปอเมริกา'),
       hostedFacebook('1190650873230388', 'ทองคำทะลุ 5,000 เหรียญ! บาทละแสน…ลุ้นได้ไหม'),
@@ -83,21 +95,21 @@ const shortGroups = [
 const otherGroups = [
   {
     title: 'F1 Money · Live Stream Production',
-    role: 'Guest Selection & Coordination · Interview Question Prep · Live Stream Operation · Short-form Video Editing',
+    role: 'กำหนดประเด็น · คัดเลือกและประสานงานแขกรับเชิญ · เตรียมคำถาม · ควบคุมการถ่ายทอดสด · ตัดต่อคลิปสั้น',
     videos: [
       youtube('mC6xPLsvZa8', 'ปิดงบ Q3/69 · สุวัฒน์ สินสาฎก'),
       youtube('s83uaY138IE', 'เจาะลึก CPAXT–CPALL · กำพล อัครวรินทร์ชัย'),
     ],
   },
   {
-    title: 'Event Highlight Video', role: 'Shooting · Video Editing',
+    title: 'Event Highlight Video', role: 'ถ่ายทำ · ตัดต่อ',
     videos: [
       youtube('xmZyhPVWKwM', 'GOTA ชวนมาเรียน'),
       youtube('I4dC4_xxxvo', 'GOTA Trade Camp 2 · Highlight'),
     ],
   },
   {
-    title: 'Other Projects', role: 'Shooting · Video Editing',
+    title: 'Other Projects', role: 'ถ่ายทำ · ตัดต่อ',
     videos: [
       videoFile('129505b547064585ab0f745f4fc52bf3', 'โปรเจกต์วิดีโอ 1', 'assets/other-project-1.jpg'),
       videoFile('34981d5f3b014005b5e7056614c21d08', 'โปรเจกต์วิดีโอ 2', 'assets/other-project-2.jpg'),
@@ -106,7 +118,7 @@ const otherGroups = [
     ],
   },
   {
-    title: 'Interview Production (Short)', role: 'Shooting · Video Editing',
+    title: 'Interview Production (Short)', role: 'ถ่ายทำ · ตัดต่อ',
     videos: [youtube('G0ACCxT9nyY', 'ใช้ EA หรือเทรดมือมากกว่ากัน'), youtube('6T1kRluKKuU', 'เคยเสียมากที่สุดเท่าไหร่')],
   },
 ];
@@ -202,7 +214,7 @@ function renderGroups(groups, target, portrait = false) {
   }
 }
 
-document.querySelector('#long-gallery')?.append(...interviews.map(video => card(video)));
+document.querySelector('#long-gallery')?.append(...interviews.map(video => card({ ...video, role: 'จัดแสง · ถ่ายทำ · ตัดต่อ' })));
 renderGroups(shortGroups, document.querySelector('#short-gallery'), true);
 renderGroups(otherGroups, document.querySelector('#other-gallery'));
 
