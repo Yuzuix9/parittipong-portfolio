@@ -4,10 +4,10 @@ const youtube = (id, title, role = 'ตัดต่อ') => ({
   embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`,
   thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
 });
-const videoFile = (id, title, thumb) => ({
+const videoFile = (id, title, thumb, resolution = '1080p') => ({
   title,
   thumb,
-  url: `https://video.wixstatic.com/video/f847fa_${id}/1080p/mp4/file.mp4`,
+  url: `https://video.wixstatic.com/video/f847fa_${id}/${resolution}/mp4/file.mp4`,
   file: true,
 });
 const hostedShort = (platform, id, title, url, version = '') => {
@@ -109,17 +109,35 @@ const otherGroups = [
     ],
   },
   {
-    title: 'Other Projects', role: 'ถ่ายทำ · ตัดต่อ',
+    title: 'คลิปโปรโมต · Yok Flower Cake',
+    role: 'ทำคลิปโปรโมต',
     videos: [
-      videoFile('129505b547064585ab0f745f4fc52bf3', 'โปรเจกต์วิดีโอ 1', 'assets/other-project-1.jpg'),
-      videoFile('34981d5f3b014005b5e7056614c21d08', 'โปรเจกต์วิดีโอ 2', 'assets/other-project-2.jpg'),
-      videoFile('4736ac73826048b2a59a2477c5b4da5e', 'โปรเจกต์วิดีโอ 3', 'assets/other-project-3.jpg'),
-      videoFile('971f3b78fe1341c5b218326faf47c6f6', 'โปรเจกต์วิดีโอ 4', 'assets/other-project-4.jpg'),
+      videoFile('472071f336ce41089ff2ade09d45f72a', 'โปรโมตคลาสทำเค้กบีบดอกไม้', 'assets/cake-class-promo.jpg', '720p'),
+    ],
+  },
+  {
+    title: 'งานดาราและวิดีโอบันเทิง',
+    videos: [
+      ...[
+        videoFile('129505b547064585ab0f745f4fc52bf3', 'โปรเจกต์วิดีโอ 1', 'assets/other-project-1.jpg'),
+        videoFile('34981d5f3b014005b5e7056614c21d08', 'โปรเจกต์วิดีโอ 2', 'assets/other-project-2.jpg'),
+        videoFile('4736ac73826048b2a59a2477c5b4da5e', 'โปรเจกต์วิดีโอ 3', 'assets/other-project-3.jpg'),
+        videoFile('971f3b78fe1341c5b218326faf47c6f6', 'โปรเจกต์วิดีโอ 4', 'assets/other-project-4.jpg'),
+      ].map(video => ({ ...video, role: 'ถ่ายทำ · ตัดต่อ' })),
+      {
+        ...videoFile('ef3c70e2248548e98959e236e98dbf27', 'รายการ Vlog', 'assets/celebrity-vlog.jpg'),
+        role: 'ตัดต่อ',
+      },
     ],
   },
   {
     title: 'Interview Production (Short)', role: 'ถ่ายทำ · ตัดต่อ',
     videos: [youtube('G0ACCxT9nyY', 'ใช้ EA หรือเทรดมือมากกว่ากัน'), youtube('6T1kRluKKuU', 'เคยเสียมากที่สุดเท่าไหร่')],
+  },
+  {
+    title: 'มิวสิกวิดีโอ',
+    role: 'แสดงในมิวสิกวิดีโอ',
+    videos: [youtube('fwH6IVpECDI', "ล้า · Bird’s Eye View")],
   },
 ];
 
@@ -203,13 +221,17 @@ function renderGroups(groups, target, portrait = false) {
     section.className = 'gallery-group';
     const title = document.createElement('h3');
     title.textContent = group.title;
-    const role = document.createElement('p');
-    role.className = 'group-role';
-    role.textContent = group.role;
+    section.append(title);
+    if (group.role) {
+      const role = document.createElement('p');
+      role.className = 'group-role';
+      role.textContent = group.role;
+      section.append(role);
+    }
     const grid = document.createElement('div');
     grid.className = portrait ? 'video-grid portrait-videos' : 'video-grid';
-    grid.append(...group.videos.map(video => card(portrait ? { ...video, vertical: true } : video, false)));
-    section.append(title, role, grid);
+    grid.append(...group.videos.map(video => card(portrait ? { ...video, vertical: true } : video, !group.role)));
+    section.append(grid);
     target.append(section);
   }
 }
