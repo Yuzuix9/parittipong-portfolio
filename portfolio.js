@@ -118,16 +118,15 @@ const otherGroups = [
   {
     title: 'งานดาราและวิดีโอบันเทิง',
     videos: [
-      ...[
-        videoFile('129505b547064585ab0f745f4fc52bf3', 'โปรเจกต์วิดีโอ 1', 'assets/other-project-1.jpg'),
-        videoFile('34981d5f3b014005b5e7056614c21d08', 'โปรเจกต์วิดีโอ 2', 'assets/other-project-2.jpg'),
-        videoFile('4736ac73826048b2a59a2477c5b4da5e', 'โปรเจกต์วิดีโอ 3', 'assets/other-project-3.jpg'),
-        videoFile('971f3b78fe1341c5b218326faf47c6f6', 'โปรเจกต์วิดีโอ 4', 'assets/other-project-4.jpg'),
-      ].map(video => ({ ...video, role: 'ถ่ายทำ · ตัดต่อ' })),
       {
         ...videoFile('ef3c70e2248548e98959e236e98dbf27', 'รายการ Vlog', 'assets/celebrity-vlog.jpg'),
         role: 'ตัดต่อ',
       },
+      ...[
+        videoFile('129505b547064585ab0f745f4fc52bf3', 'โปรเจกต์วิดีโอ 1', 'assets/other-project-1.jpg'),
+        videoFile('34981d5f3b014005b5e7056614c21d08', 'โปรเจกต์วิดีโอ 2', 'assets/other-project-2.jpg'),
+        videoFile('971f3b78fe1341c5b218326faf47c6f6', 'โปรเจกต์วิดีโอ 4', 'assets/other-project-4.jpg'),
+      ].map(video => ({ ...video, role: 'ถ่ายทำ · ตัดต่อ' })),
     ],
   },
   {
