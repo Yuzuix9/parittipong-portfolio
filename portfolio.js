@@ -123,9 +123,9 @@ const otherGroups = [
         role: 'ตัดต่อ',
       },
       ...[
-        videoFile('129505b547064585ab0f745f4fc52bf3', 'โปรเจกต์วิดีโอ 1', 'assets/other-project-1.jpg'),
-        videoFile('34981d5f3b014005b5e7056614c21d08', 'โปรเจกต์วิดีโอ 2', 'assets/other-project-2.jpg'),
-        videoFile('971f3b78fe1341c5b218326faf47c6f6', 'โปรเจกต์วิดีโอ 4', 'assets/other-project-4.jpg'),
+        videoFile('129505b547064585ab0f745f4fc52bf3', 'บูม สุภาพร', 'assets/other-project-1.jpg'),
+        videoFile('34981d5f3b014005b5e7056614c21d08', 'อาไท', 'assets/other-project-2.jpg'),
+        videoFile('971f3b78fe1341c5b218326faf47c6f6', 'บอย พิษณุ', 'assets/other-project-4.jpg'),
       ].map(video => ({ ...video, role: 'ถ่ายทำ · ตัดต่อ' })),
     ],
   },
