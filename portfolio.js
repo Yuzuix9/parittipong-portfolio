@@ -240,7 +240,7 @@ renderGroups(shortGroups, document.querySelector('#short-gallery'), true);
 renderGroups(otherGroups, document.querySelector('#other-gallery'));
 
 const photos = document.querySelector('#photo-gallery');
-for (let number = 1; photos && number <= 20; number += 1) {
+for (let number = 5; photos && number <= 20; number += 1) {
   const photo = { title: `ภาพถ่ายในพอร์ต ภาพที่ ${number}`, url: `assets/photo-${number}.jpg`, photo: true };
   const link = document.createElement('a');
   link.href = photo.url;
