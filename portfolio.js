@@ -56,12 +56,16 @@ const shortGroups = [
     ],
   },
   {
-    title: 'AI-Assisted Video · เทคมีที่มา',
-    role: 'เรียงประเด็น · เขียนพรอมต์ · พากย์เสียง · ใช้ AI ตัดต่อ',
+    title: 'วิดีโอที่ผลิตด้วย AI',
+    role: 'เรียบเรียงเนื้อหา · เขียนพรอมต์ · พากย์เสียงเอง',
     videos: [
       hostedTiktok('techmeeteema', '7713325913819139335', 'ถ้า SpaceX ย้าย Data Center ขึ้นอวกาศ'),
-      hostedShort('techmeeteema', 'ep03-nasdaq', 'Nasdaq เปิดเทรดหุ้นวันละ 23 ชั่วโมง คนไทยเทรดได้กี่โมง?', undefined, '?v=12'),
-      hostedShort('techmeeteema', 'ep04-kyber-galaxy', 'NVIDIA จับมือ SpaceX เปิดตัว Kyber Galaxy ระบบ AI สำหรับ Data Center ในอวกาศ', undefined, '?v=12'),
+      {
+        title: 'GOT7 · 12 ปีที่เราโตมาด้วยกัน',
+        url: 'https://www.tiktok.com/@parit.w/video/7718469167111785746',
+        embed: 'https://www.tiktok.com/player/v1/7718469167111785746',
+        thumb: 'assets/tiktok-7718469167111785746.jpg',
+      },
     ],
   },
   {
