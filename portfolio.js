@@ -27,11 +27,10 @@ const interviews = [
   youtube('kn8RiirO_7Y', 'The Vision · ยุค AI ไทยจะรอดไหม เจาะลึกมุมมอง INET'),
   youtube('MmGQHRea1yo', 'The Vision · GABLE กับการเปลี่ยนองค์กรสู่ AI-Powered'),
   youtube('8taYzC_aom4', 'ลอกการบ้านพี่นุช · สร้างอิสรภาพทางการเงินใน 6 ปี'),
+  youtube('LqLt_v1mDsU', 'ลอกการบ้านพี่กวี · อิสรภาพทางการเงินแบบมนุษย์เงินเดือน'),
   youtube('X8YyxU4B_Q8', 'ลงทุนให้หลังเกษียณมีเงินใช้ · CK Cheong'),
-  youtube('_mIMzcjDU9E', 'The Vision · เจาะอนาคต JPARK'),
   youtube('wbmybQcgSKI', 'บิตคอยน์เกิดมาทำไม · อ.ตั๊ม พิริยะ'),
   youtube('y8WLoAqWOuM', 'คนส่วนใหญ่เจ๊งหุ้น เพราะเข้าใจผิด · กวี ชูกิจเกษม'),
-  youtube('LqLt_v1mDsU', 'ลอกการบ้านพี่กวี · อิสรภาพทางการเงินแบบมนุษย์เงินเดือน'),
   youtube('fR-hKjH_nvU', 'Executive Talk Special · GUNKUL กับธุรกิจพลังงาน'),
 ];
 const shortGroups = [
