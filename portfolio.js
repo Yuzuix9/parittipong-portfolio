@@ -24,6 +24,7 @@ const tiktokSample = (id, number) =>
   efinanceTiktok(id, `วัยรุ่น 2024 เค้าลงทุนอะไรกัน · คลิป ${number}`);
 
 const interviews = [
+  youtube('kn8RiirO_7Y', 'The Vision · ยุค AI ไทยจะรอดไหม เจาะลึกมุมมอง INET'),
   youtube('MmGQHRea1yo', 'The Vision · GABLE กับการเปลี่ยนองค์กรสู่ AI-Powered'),
   youtube('8taYzC_aom4', 'ลอกการบ้านพี่นุช · สร้างอิสรภาพทางการเงินใน 6 ปี'),
   youtube('X8YyxU4B_Q8', 'ลงทุนให้หลังเกษียณมีเงินใช้ · CK Cheong'),
