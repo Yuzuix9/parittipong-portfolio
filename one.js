@@ -290,7 +290,7 @@ featured.forEach(entry=>{
 });
 
 document.querySelector('#long-gallery').append(...interviews.map(v=>card({...v,role:'จัดแสง · ถ่ายทำ · ตัดต่อ'})));
-renderGroups([foodGroup, ...shortGroups],document.querySelector('#short-gallery'),true);
+renderGroups([...shortGroups, foodGroup],document.querySelector('#short-gallery'),true);
 renderGroups(otherGroups,document.querySelector('#other-gallery'));
 function jump(){
  const id=location.hash.slice(1);
