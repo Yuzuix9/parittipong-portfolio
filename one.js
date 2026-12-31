@@ -96,7 +96,23 @@ const shortGroups = [
     ],
   },
 ];
+const foodGroup = {
+  title: 'วิดีโออาหาร',
+  role: 'จัดแสง · จัดวางอาหาร · ถ่ายทำ · ตัดต่อ (งานทดสอบ)',
+  videos: [{
+    title: 'BINCHO · เมนูเดลิเวอรี',
+    url: 'assets/bincho-delivery.mp4', thumb: 'assets/bincho-delivery.jpg?v=2', file: true,
+  }],
+};
 const otherGroups = [
+  {
+    title: 'โมชั่นกราฟิก',
+    role: 'สร้างแอนิเมชันโลโก้ธีมฮาโลวีน (งานทดสอบ)',
+    videos: [{
+      title: 'MAGURO · Halloween Logo Animation',
+      url: 'assets/maguro-halloween.mp4', thumb: 'assets/maguro-halloween.jpg', file: true,
+    }],
+  },
   {
     title: 'F1 Money · Live Stream Production',
     role: 'กำหนดประเด็น · คัดเลือกและประสานงานแขกรับเชิญ · เตรียมคำถาม · ควบคุมการถ่ายทอดสด · ตัดต่อคลิปสั้น',
@@ -261,22 +277,6 @@ for (let number = 5; photos && number <= 20; number += 1) {
   photos.append(link);
 }
 
-const brandWork = [
-  {
-    title: 'BINCHO · วิดีโออาหารเดลิเวอรี',
-    role: 'จัดแสง · จัดวางอาหาร · ถ่ายทำ · ตัดต่อ (งานทดสอบ)',
-    url: 'assets/bincho-delivery.mp4', thumb: 'assets/bincho-delivery.jpg',
-    file: true, vertical: true,
-  },
-  {
-    title: 'MAGURO · Halloween Logo Animation',
-    role: 'ทำโมชั่นกราฟิกโลโก้ธีมฮาโลวีน (งานทดสอบ)',
-    url: 'assets/maguro-halloween.mp4', thumb: 'assets/maguro-halloween.jpg',
-    file: true,
-  },
-];
-document.querySelector('#brand-gallery').append(...brandWork.map(entry => card(entry)));
-
 const strip=document.querySelector('#strip');
 const featured=[
  {...interviews[0],title:'The Vision · INET',role:'จัดแสง · ถ่ายทำ · ตัดต่อ',thumb:interviews[0].thumb.replace('hqdefault','hq3')},
@@ -290,12 +290,12 @@ featured.forEach(entry=>{
 });
 
 document.querySelector('#long-gallery').append(...interviews.map(v=>card({...v,role:'จัดแสง · ถ่ายทำ · ตัดต่อ'})));
-renderGroups(shortGroups,document.querySelector('#short-gallery'),true);
+renderGroups([foodGroup, ...shortGroups],document.querySelector('#short-gallery'),true);
 renderGroups(otherGroups,document.querySelector('#other-gallery'));
 function jump(){
  const id=location.hash.slice(1);
  if(id==='photography')photos.closest('details').open=true;
- if(['brand-work','long-form','short-form','other-works','photography'].includes(id))document.getElementById(id).scrollIntoView({behavior:'instant'});
+ if(['long-form','short-form','other-works','photography'].includes(id))document.getElementById(id).scrollIntoView({behavior:'instant'});
 }
 window.addEventListener('load',jump);window.addEventListener('hashchange',jump);
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
