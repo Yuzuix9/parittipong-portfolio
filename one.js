@@ -294,8 +294,9 @@ renderGroups([foodGroup, ...shortGroups],document.querySelector('#short-gallery'
 renderGroups(otherGroups,document.querySelector('#other-gallery'));
 function jump(){
  const id=location.hash.slice(1);
+ if(id==='training')document.getElementById('full-resume').open=true;
  if(id==='photography')photos.closest('details').open=true;
- if(['long-form','short-form','other-works','photography'].includes(id))document.getElementById(id).scrollIntoView({behavior:'instant'});
+ if(['training','long-form','short-form','other-works','photography'].includes(id))document.getElementById(id).scrollIntoView({behavior:'instant'});
 }
 window.addEventListener('load',jump);window.addEventListener('hashchange',jump);
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()};

@@ -39,7 +39,7 @@ dialog{background:#f2f5ff;padding:8px;border:2px solid #111c35;box-shadow:6px 6p
 .lcd-anchor{position:absolute;inset:0;pointer-events:none}
 .lcd{position:absolute;left:77.02%;top:39.45%;width:11.08%;height:25.1%;transform-origin:0 0;transform:matrix(1,-.096,-.057,1,0,0);overflow:hidden;border-radius:3%;background:#101933;box-shadow:0 0 0 1px #182338}
 .lcd img,.lcd svg{display:block;width:100%;height:100%;position:absolute;inset:0}
-.lcd img{object-fit:cover;object-position:53% 84%;transform:scale(1.27);filter:contrast(1.07) saturate(.87) sepia(.06)}
+.lcd img{object-fit:cover;object-position:96% 50%;transform:scale(1.18);transform-origin:50% 8%;filter:contrast(1.07) saturate(.87) sepia(.06)}
 .lcd:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 5px #070c38a1}
 @media(prefers-reduced-motion:no-preference){.rec-light{animation:record 1.8s steps(1) infinite}@keyframes record{75%{opacity:.35}}}
 @media(max-width:760px){.cover{background-position:68% center}.lcd-anchor{inset:0 auto auto -26.887%;width:139.54%;height:100%}}
@@ -84,3 +84,5 @@ footer a:focus-visible,.dialog-header button:focus-visible{outline-color:#fff;bo
 @media(max-width:760px){nav a{min-height:44px}#tone{min-height:32px}.jump a{min-height:38px;display:inline-flex;align-items:center}}
 @media(prefers-reduced-motion:reduce){.preview img{transition:none}.preview:hover img{transform:none}}
 @media(max-width:760px){.cover .meta{left:5.6%;font-size:4cqw;top:4%}}@media(max-width:540px){.cover .meta{font-size:5.4cqw;top:5%}}
+
+#training{scroll-margin-top:96px}#training p{margin:6px 0}#training a{display:block;font-size:15px}#training img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 6px}
