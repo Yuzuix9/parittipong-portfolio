@@ -298,7 +298,17 @@ function jump(){
  if(id==='photography')photos.closest('details').open=true;
  if(['training','long-form','short-form','other-works','photography'].includes(id))document.getElementById(id).scrollIntoView({behavior:'instant'});
 }
-window.addEventListener('load',jump);window.addEventListener('hashchange',jump);
+// Let the initial fragment settle without competing smooth scrolls.
+if (location.hash) {
+  const root = document.documentElement;
+  root.style.scrollBehavior = 'auto';
+  jump();
+  window.addEventListener('load', () => {
+    jump();
+    requestAnimationFrame(() => root.style.removeProperty('scroll-behavior'));
+  }, {once:true});
+}
+window.addEventListener('hashchange',jump);
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
 
 const tone=document.querySelector('#tone');
