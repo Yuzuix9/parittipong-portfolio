@@ -294,7 +294,7 @@ renderGroups([...shortGroups, foodGroup],document.querySelector('#short-gallery'
 renderGroups(otherGroups,document.querySelector('#other-gallery'));
 function jump(){
  const id=location.hash.slice(1);
- if(id==='training')document.getElementById('full-resume').open=true;
+ if(id==='training')document.getElementById(id).open=true;
  if(id==='photography')photos.closest('details').open=true;
  if(['training','long-form','short-form','other-works','photography'].includes(id))document.getElementById(id).scrollIntoView({behavior:'instant'});
 }

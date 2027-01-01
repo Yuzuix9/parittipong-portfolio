@@ -86,3 +86,5 @@ footer a:focus-visible,.dialog-header button:focus-visible{outline-color:#fff;bo
 @media(max-width:760px){.cover .meta{left:5.6%;font-size:4cqw;top:4%}}@media(max-width:540px){.cover .meta{font-size:5.4cqw;top:5%}}
 
 #training{scroll-margin-top:96px}#training p{margin:6px 0}#training a{display:block;font-size:15px}#training img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 6px}
+
+.training-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:960px;margin-bottom:24px}.training-images a{align-self:end;color:var(--blue)}.night .training-images a{color:#a9cdff}@media(max-width:650px){.training-images{grid-template-columns:1fr;gap:6px}}
