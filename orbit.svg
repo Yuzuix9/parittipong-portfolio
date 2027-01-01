@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 112" fill="none">
+<defs>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#daf3ff"/></pattern>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".15"/></linearGradient>
+ <mask id="mask"><path fill="url(#fade)" d="M0 0H800V112H0z"/></mask>
+ <linearGradient id="silver" x2=".2" y2="1"><stop stop-color="white"/><stop offset=".37" stop-color="#baebff"/><stop offset=".48" stop-color="#517bca"/><stop offset=".56" stop-color="#fff"/><stop offset="1" stop-color="#97ceff"/></linearGradient>
+ <path id="star" fill="url(#silver)" stroke="#fff" stroke-width="1.4" d="M0-40C3-10 8-5 35 0 8 4 4 9 0 40-4 9-9 4-35 0-9-5-4-10 0-40Z"/>
+</defs>
+<path mask="url(#mask)" fill="url(#dots)" d="M0 50 Q160 -20 305 45T600 15T820 -20V64 Q688 0 541 83T265 86T0 100Z"/>
+<g stroke="white" transform="rotate(-10 567 56)"><ellipse cx="567" cy="56" rx="213" ry="32" stroke-width="1.7"/><ellipse cx="567" cy="56" rx="246" ry="37" opacity=".56"/></g>
+<use href="#star" transform="translate(610 53) rotate(11)"/><use href="#star" transform="translate(676 74) scale(.45)"/><use href="#star" transform="translate(384 59) scale(.36)"/>
+</svg>
